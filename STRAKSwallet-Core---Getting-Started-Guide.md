@@ -32,7 +32,7 @@ The creation time and master pubkey should be available to the wallet app withou
 
     7. Use BRPeerManagerSetCallbacks() to setup callback functions to be notified of network syncing start/success/failure, of changes to transaction status (when a new block arrives), to store peers and blocks in the local data store, and a callback function for the peer manager to check the current status of the network connection.
 
-    8. Call BRPeerManagerConnect() to initiate connection and syncing with the bitcoin network.
+    8. Call BRPeerManagerConnect() to initiate connection and syncing with the STRAKS network.
 
     9. Call BRPeerManagerSyncProgress() to monitor syncing progress.
 
@@ -40,12 +40,12 @@ The creation time and master pubkey should be available to the wallet app withou
 
     1. Call BRWalletCreateTransaction() with a payment address and amount.
 
-    2. Call BRWalletFeeForTx() to get the amount of the bitcoin network fee, and BRWalletAmountSentByTx() and BRWalletAmountReceivedByTx() (no longer exists - simple search in the modules) for the final total, and present this information to the user along with anything else such as the payment address that the user needs to decide to authorize the transaction or not.
+    2. Call BRWalletFeeForTx() to get the amount of the STRAKS network fee, and BRWalletAmountSentByTx() and BRWalletAmountReceivedByTx() (no longer exists - simple search in the modules) for the final total, and present this information to the user along with anything else such as the payment address that the user needs to decide to authorize the transaction or not.
 
     3. If the user chooses to authorize the transaction and successfully authenticates with passcode or fingerprint, retrieve the 12 word recovery phrase from the native secure keystore, and use BIP39DeriveKey() to derive a master private key (wallet seed) from the recovery phrase.
 
     4. Call BRWalletSignTransaction() with the transaction and master private key (seed) to sign the transaction.
 
-    5. Call BRPeerManagerPublishTx() to broadcast the signed transaction to the bitcoin network.
+    5. Call BRPeerManagerPublishTx() to broadcast the signed transaction to the STRAKS network.
 
     6. Call BRPeerManagerRelayCount() with the transaction hash to monitor network propagation.
